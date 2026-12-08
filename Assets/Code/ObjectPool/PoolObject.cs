@@ -41,7 +41,14 @@ namespace ObjectPooling
             {
                 if (compTmp is IPoolable poolableComp)
                     poolableComp.AssignPoolable(this);
+                try
+                {
                 components[compTmp.GetType()] = compTmp;
+                }
+                catch(NullReferenceException e)
+                {
+                    Debug.Log(e);
+                }
             }
         }
 
