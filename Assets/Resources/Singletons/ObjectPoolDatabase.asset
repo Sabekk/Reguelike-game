@@ -2442,7 +2442,7 @@ MonoBehaviour:
         poolObject: {fileID: 6819262612543691299, guid: 6b7eb8798d7baf740bc3df92ee65cde8, type: 3}
         size: 2
   - id: -1917852970
-    categoryName: CharacterInGame
+    categoryName: BodyInGame
     groups:
     - groupName: Characters
       instances:
@@ -3049,3 +3049,12 @@ MonoBehaviour:
         name: Body_Male_Eyebrow_7
         poolObject: {fileID: 2637968236968493569, guid: a0df25cc30f14ec4f96c118c868309f7, type: 3}
         size: 2
+  - id: -1656777435
+    categoryName: BaseCharacter
+    groups:
+    - groupName: Player
+      instances:
+      - id: 1904524171
+        name: Player
+        poolObject: {fileID: 4751481180049056021, guid: 78e953f9c60f29c4e877b830dcc04f34, type: 3}
+        size: 5

@@ -14,7 +14,8 @@ namespace ObjectPooling
         public const string GET_POOL_ITEMS_METHOD = "@" + nameof(ObjectPoolDatabase) + "." + nameof(GetPoolItems) + "()";
         public const string GET_POOL_BODY_ELEMENTS_METHOD = "@" + nameof(ObjectPoolDatabase) + "." + nameof(GetPoolBodyElements) + "()";
         public const string GET_POOL_CAMERAS_METHOD = "@" + nameof(ObjectPoolDatabase) + "." + nameof(GetPoolCameras) + "()";
-        public const string GET_POOL_CHARACTER_BASE_METHOD = "@" + nameof(ObjectPoolDatabase) + "." + nameof(GetPoolBaseCharacters) + "()";
+        public const string GET_POOL_CHARACTER_BODY_METHOD = "@" + nameof(ObjectPoolDatabase) + "." + nameof(GetPoolBodiesInGame) + "()";
+        public const string GET_POOL_CHARACTER_IN_GAME_METHOD = "@" + nameof(ObjectPoolDatabase) + "." + nameof(GetPoolBaseCharacters) + "()";
         public const string GET_POOL_CONTAINER_METHOD = "@" + nameof(ObjectPoolDatabase) + "." + nameof(GetPoolContainers) + "()";
 
         [SerializeField] private List<PoolCategoryData> poolCategories;
@@ -61,9 +62,14 @@ namespace ObjectPooling
             return GetCategoryInstancesIds("Body");
         }
 
+        public static IEnumerable GetPoolBodiesInGame()
+        {
+            return GetCategoryInstancesIds("BodyInGame");
+        }
+
         public static IEnumerable GetPoolBaseCharacters()
         {
-            return GetCategoryInstancesIds("CharacterInGame");
+            return GetCategoryInstancesIds("BaseCharacter");
         }
 
         public static IEnumerable GetPoolContainers()

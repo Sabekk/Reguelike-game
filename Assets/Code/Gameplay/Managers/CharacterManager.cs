@@ -28,18 +28,20 @@ public class CharacterManager : GameplayManager<CharacterManager>
 
     private void Update()
     {
-        foreach (var characterTmp in charactersTmp)
-        {
-            if (characterTmp.Value)
-                characters.Add(characterTmp.Key);
-            else
-                characters.Remove(characterTmp.Key);
-        }
+        //foreach (var characterTmp in charactersTmp)
+        //{
+        //    if (characterTmp.Value)
+        //        characters.Add(characterTmp.Key);
+        //    else
+        //    {
+        //        characters.Remove(characterTmp.Key);
+        //    }
+        //}
 
-        charactersTmp.Clear();
+        //charactersTmp.Clear();
 
-        for (int i = 0; i < characters.Count; i++)
-            characters[i].OnUpdate();
+        //for (int i = 0; i < characters.Count; i++)
+        //    characters[i].OnUpdate();
     }
 
     #endregion
@@ -67,25 +69,36 @@ public class CharacterManager : GameplayManager<CharacterManager>
     /// <param name="data">Base data for character</param>
     /// <param name="poolCategoryId">Optional pool category of pooled character id [Optimization]</param>
     /// <returns></returns>
-    public T SpawnCharacter<T>(CharacterData data) where T : CharacterBase, new()
+    public T SpawnCharacter<T>(CharacterData data) where T : CharacterBase
     {
-        T character = new T();
-        //T character = ObjectPool.Instance.GetFromPool(data.CharacterPoolId, data.CharacterCategoryPoolId).GetComponent<T>();
+        //T character = new T();
+        var poolCharacter = ObjectPool.Instance.GetFromPool(data.BaseCharacterPoolId, data.BaseCharacterCategoryPoolId);
+        T character = poolCharacter.GetComponent<T>();
 
-        character.SetData(data);
-        character.Initialize();
-        character.SetStartingValues();
-        if (character.TryCreateVisualization(transform))
-            charactersTmp.Add(character, true);
+        if (character)
+        {
+            character.transform.SetParent(transform);
+            character.SetData(data);
+            character.Initialize();
+            character.SetStartingValues();
+            character.TryCreateVisualization(character.transform);
+            //if (character.TryCreateVisualization(character.transform))
+                //charactersTmp.Add(character, true);
 
-        return character;
+            return character;
+        }
+        else
+            return null;
     }
 
     public void RemoveCharacter<T>(T character) where T : CharacterBase
     {
         character.CleanUp();
         character.DetachEvents();
-        charactersTmp.Add(character, false);
+
+        ObjectPool.Instance.ReturnToPool(character);
+
+        //charactersTmp.Add(character, false);
     }
 
     public void SpawnPlayer()
@@ -104,6 +117,16 @@ public class CharacterManager : GameplayManager<CharacterManager>
     private void TrySpawnPlayer()
     {
         SpawnPlayer();
+    }
+
+    [Button]
+    private void TryRemovePlayer()
+    {
+        if (Player == null)
+            return;
+
+        RemoveCharacter(Player);
+        player = null;
     }
 
     #endregion

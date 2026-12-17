@@ -11,7 +11,7 @@ using System;
 
 namespace Gameplay.Character
 {
-    public abstract class CharacterBase : ICameraFollowTarget
+    public abstract class CharacterBase : MonoBehaviour, ICameraFollowTarget, IPoolable
     {
         #region ACTIONS
 
@@ -58,6 +58,7 @@ namespace Gameplay.Character
         }
 
         public abstract bool IsMoving { get; }
+        public PoolObject Poolable { get; set; }
         public bool AllowToRotate => IsMoving;// + inne warunki typu celowanie aby obracaæ postaæ celuj¹c¹
         protected bool IsInitialzied => isInitialzied;
 
@@ -69,6 +70,15 @@ namespace Gameplay.Character
         public CharacterBase()
         {
             CreateControllers();
+        }
+
+        #endregion
+
+        #region UNITY_METHODS
+
+        private void Update()
+        {
+            OnUpdate();
         }
 
         #endregion
@@ -95,6 +105,8 @@ namespace Gameplay.Character
             {
                 CharacterInGame.OnKill -= HandleCharacterKill;
                 ObjectPool.Instance.ReturnToPool(CharacterInGame);
+
+                characterInGame = null;
             }
         }
 
@@ -129,6 +141,10 @@ namespace Gameplay.Character
             DetachControllers();
         }
 
+        public void AssignPoolable(PoolObject poolable)
+        {
+            Poolable = poolable;
+        }
 
         protected virtual void CreateControllers()
         {
@@ -177,7 +193,7 @@ namespace Gameplay.Character
             if (characterInGame != null)
                 return true;
 
-            characterInGame = ObjectPool.Instance.GetFromPool(Data.CharacterInGamePoolId, Data.CharacterCategoryPoolId).GetComponent<CharacterInGame>();
+            characterInGame = ObjectPool.Instance.GetFromPool(Data.CharacterBodyInGamePoolId, Data.CharacterBodyCategoryPoolId).GetComponent<CharacterInGame>();
             if (characterInGame != null)
             {
                 characterInGame.Initialize(this);
