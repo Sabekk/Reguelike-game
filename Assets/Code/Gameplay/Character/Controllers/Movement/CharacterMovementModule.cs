@@ -34,7 +34,7 @@ namespace Gameplay.Character.Movement
         public bool IsMoving => direction != Vector2.zero;
         protected Transform CharacterTransform => Character.CharacterInGame.transform;
         protected bool IsGrounded => Physics.Raycast(Character.CharacterInGame.transform.position + CapsuleCollider.center, Vector3.down, (CapsuleCollider.height * 0.5f + 0.2f));
-        protected Rigidbody Rb => Character.CharacterInGame.Rb;
+        protected Rigidbody Rb => Character.Rb;
         protected CapsuleCollider CapsuleCollider => Character.CharacterInGame.CapsuleCollider;
 
         #endregion

@@ -35,12 +35,14 @@ namespace Gameplay.Character
 
         [SerializeField, HideInInspector] protected List<CharacterControllerBase> controllers;
 
+        private Rigidbody rb;
         private CharacterData data;
 
         #endregion
 
         #region PROPERTIES
 
+        public Rigidbody Rb => rb;
         public CharacterInGame CharacterInGame => characterInGame;
         public CharacterValues Values => values;
         public MovementValues MovementValues => movementValues;
@@ -198,7 +200,7 @@ namespace Gameplay.Character
             {
                 characterInGame.Initialize(this);
                 //characterInGame.OnKill += HandleCharacterKill;
-                characterInGame.transform.SetParent(parent);
+                characterInGame.SetParent(parent);
                 OnCharacterInGameCreated?.Invoke();
                 return true;
             }

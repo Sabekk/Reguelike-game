@@ -17,7 +17,6 @@ namespace Gameplay.Character.Body
         #region VARIABLES
 
         [SerializeField, FoldoutGroup("Components")] private Animator animator;
-        [SerializeField, FoldoutGroup("Components")] private Rigidbody rb;
         [SerializeField, FoldoutGroup("Components")] private CapsuleCollider capsuleCollider;
         [SerializeField] private SerializableDictionary<ItemVisualizationSocketType, BodySocket> bodySockets;
         [SerializeField] private Transform rootBone;
@@ -29,7 +28,6 @@ namespace Gameplay.Character.Body
         #region PROPERTIES
 
         public CapsuleCollider CapsuleCollider => capsuleCollider;
-        public Rigidbody Rb => rb;
         public Animator Aniamtor => animator;
         public Transform RootBone => rootBone;
         public SerializableDictionary<int, BodyBone> BodyBones => bodyBones;
@@ -44,6 +42,17 @@ namespace Gameplay.Character.Body
         public void Initialize(CharacterBase character)
         {
             Character = character;
+        }
+
+        public void SetParent(Transform parent)
+        {
+            if (parent != null)
+            {
+                transform.SetParent(parent, false);
+                transform.localPosition = Vector3.zero;
+                transform.localRotation = Quaternion.identity;
+                transform.localScale = Vector3.one;
+            }
         }
 
         public BodyBone GetBodyBoneById(int id)
