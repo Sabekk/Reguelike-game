@@ -12,7 +12,6 @@ namespace Gameplay.Character.Animations
     {
         #region VARIABLES
 
-        [SerializeField] private Animator animator;
         [SerializeField] private float animationBlendingSpeed = 5;
 
         private float dirX;
@@ -25,7 +24,7 @@ namespace Gameplay.Character.Animations
 
         #region PROPERTIES
 
-        public Animator CharacterAnimator => Character.CharacterInGame.Aniamtor;
+        public Animator CharacterAnimator => Character?.CharacterInGame?.Animator;
         private int MoveDirectionX => Animator.StringToHash("MoveDirX");
         private int MoveDirectionY => Animator.StringToHash("MoveDirY");
 
@@ -56,6 +55,11 @@ namespace Gameplay.Character.Animations
             //animator.avatar = Character.CharacterInGame.AnimatorAvatar;
         }
 
+        public override void LateInitialize()
+        {
+            base.LateInitialize();
+        }
+
         protected virtual void MoveInDirection(Vector2 direction)
         {
             dirX = direction.x;
@@ -65,8 +69,11 @@ namespace Gameplay.Character.Animations
         //TODO przyspieszenie - update do podanych wartosci w OnUpdate
         protected virtual void SetMovementAnimation(float xDir, float yDir)
         {
-            animator.SetFloat(MoveDirectionX, xDir);
-            animator.SetFloat(MoveDirectionY, yDir);
+            if (CharacterAnimator == null)
+                return;
+
+            CharacterAnimator.SetFloat(MoveDirectionX, xDir);
+            CharacterAnimator.SetFloat(MoveDirectionY, yDir);
         }
 
         #endregion

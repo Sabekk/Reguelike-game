@@ -81,9 +81,16 @@ public class CharacterManager : GameplayManager<CharacterManager>
             character.SetData(data);
             character.Initialize();
             character.SetStartingValues();
-            character.TryCreateVisualization(character.transform);
-            //if (character.TryCreateVisualization(character.transform))
-                //charactersTmp.Add(character, true);
+
+            if (character.TryCreateVisualization(character.transform))
+                character.LateInitialize();
+            else
+            {
+                Debug.Log($"[{GetType().Name}] Error during creating character model ID Category {data.CharacterBodyCategoryPoolId}, ID Model {data.CharacterBodyInGamePoolId}");
+                RemoveCharacter(character);
+            }
+
+            character.AttachEvents();
 
             return character;
         }
@@ -97,8 +104,6 @@ public class CharacterManager : GameplayManager<CharacterManager>
         character.DetachEvents();
 
         ObjectPool.Instance.ReturnToPool(character);
-
-        //charactersTmp.Add(character, false);
     }
 
     public void SpawnPlayer()

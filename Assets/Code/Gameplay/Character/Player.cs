@@ -8,7 +8,7 @@ namespace Gameplay.Character
     {
         #region VARIABLES
 
-        [SerializeField, FoldoutGroup("Controllers")] private PlayerMovementController playerMovementController;
+        [SerializeField, HideInInspector] private PlayerMovementController playerMovementController;
 
         #endregion
 
@@ -25,10 +25,9 @@ namespace Gameplay.Character
 
         #region METHODS
 
-        protected override void CreateControllers()
+        protected override void SetControllers()
         {
-            base.CreateControllers();
-            movementController = new PlayerMovementController();
+            movementController = GetComponent<PlayerMovementController>();
         }
 
         #endregion

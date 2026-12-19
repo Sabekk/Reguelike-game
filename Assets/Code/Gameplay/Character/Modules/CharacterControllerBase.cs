@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Gameplay.Character.Controller
 {
-    public abstract class CharacterControllerBase
+    public abstract class CharacterControllerBase : MonoBehaviour
     {
         #region VARIABLES
 
@@ -19,9 +19,16 @@ namespace Gameplay.Character.Controller
 
         #region CONSTRUCTORS
 
-        public CharacterControllerBase()
+        #endregion
+
+        #region UNITY_METHODS
+
+        private void Update()
         {
-            CreateModules();
+            if (CanUpdate() == false)
+                return;
+
+            OnUpdate();
         }
 
         #endregion
@@ -35,6 +42,8 @@ namespace Gameplay.Character.Controller
         public virtual void Initialize(CharacterBase character)
         {
             this.character = character;
+
+            CreateModules();
             SetModules();
 
             modules.ForEach(c => c.Initialize(character));
@@ -51,15 +60,6 @@ namespace Gameplay.Character.Controller
         public virtual void CleanUp()
         {
             modules.ForEach(c => c.CleanUp());
-        }
-
-        public virtual void OnUpdate()
-        {
-            foreach (var module in modules)
-            {
-                if (module.IsInitialized)
-                    module.OnUpdate();
-            }
         }
 
         public virtual void SetModules()
@@ -82,6 +82,25 @@ namespace Gameplay.Character.Controller
             modules.ForEach(m => m.DetachEvents());
         }
 
+        protected virtual void OnUpdate()
+        {
+            foreach (var module in modules)
+            {
+                if (module.IsInitialized)
+                    module.OnUpdate();
+            }
+        }
+
+        protected bool CanUpdate()
+        {
+            if (character == null)
+                return false;
+
+            if (character.IsInitialzied == false)
+                return false;
+
+            return true;
+        }
 
         #endregion
     }

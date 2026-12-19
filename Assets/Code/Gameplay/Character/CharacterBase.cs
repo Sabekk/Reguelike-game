@@ -30,9 +30,8 @@ namespace Gameplay.Character
         [SerializeField] private CharacterInGame characterInGame;
         [SerializeField, FoldoutGroup("Components")] private Transform cameraFollowTarget;
 
-        [SerializeField, FoldoutGroup("Controllers")] protected EquipmentController equipmentController;
-        [SerializeField, FoldoutGroup("Controllers")] protected CharacterMovementController movementController;
-
+        [SerializeField, HideInInspector] protected EquipmentController equipmentController;
+        [SerializeField, HideInInspector] protected CharacterMovementController movementController;
         [SerializeField, HideInInspector] protected List<CharacterControllerBase> controllers;
 
         private Rigidbody rb;
@@ -62,26 +61,12 @@ namespace Gameplay.Character
         public abstract bool IsMoving { get; }
         public PoolObject Poolable { get; set; }
         public bool AllowToRotate => IsMoving;// + inne warunki typu celowanie aby obracaæ postaæ celuj¹c¹
-        protected bool IsInitialzied => isInitialzied;
+        public bool IsInitialzied => isInitialzied;
 
-
-        #endregion
-
-        #region CONSTRUCTORS
-
-        public CharacterBase()
-        {
-            CreateControllers();
-        }
 
         #endregion
 
         #region UNITY_METHODS
-
-        private void Update()
-        {
-            OnUpdate();
-        }
 
         #endregion
 
@@ -92,13 +77,19 @@ namespace Gameplay.Character
             values = new();
             values.Initialze();
 
+            rb = GetComponent<Rigidbody>();
             //InitializeBodyContainer();
+
+            CollectControllers();
             SetControllers();
             InitializeControllers();
-
-            isInitialzied = true;
         }
 
+        public void LateInitialize()
+        {
+            LateInitializeControllers();
+            isInitialzied = true;
+        }
 
         public void CleanUp()
         {
@@ -110,15 +101,6 @@ namespace Gameplay.Character
 
                 characterInGame = null;
             }
-        }
-
-
-        public void OnUpdate()
-        {
-            if (!isInitialzied)
-                return;
-
-            UpdateControllers();
         }
 
         public void SetData(CharacterData data)
@@ -148,17 +130,16 @@ namespace Gameplay.Character
             Poolable = poolable;
         }
 
-        protected virtual void CreateControllers()
-        {
-            equipmentController = new EquipmentController();
-            movementController = new CharacterMovementController();
-        }
-
         protected virtual void SetControllers()
         {
+            equipmentController = GetComponent<EquipmentController>();
+            movementController = GetComponent<CharacterMovementController>();
+        }
+
+        protected virtual void CollectControllers()
+        {
             controllers = new();
-            controllers.Add(equipmentController);
-            controllers.Add(movementController);
+            controllers.AddRange(GetComponents<CharacterControllerBase>());
         }
 
         protected void AttachControllers()
@@ -176,16 +157,15 @@ namespace Gameplay.Character
             controllers.ForEach(c => c.Initialize(this));
         }
 
-        protected void UpdateControllers()
+        protected void LateInitializeControllers()
         {
-            controllers.ForEach(c => c.OnUpdate());
+            controllers.ForEach(c => c.LateInitialize());
         }
 
         protected void CleanUpControllers()
         {
             controllers.ForEach(c => c.CleanUp());
         }
-
 
         public bool TryCreateVisualization(Transform parent = null)
         {

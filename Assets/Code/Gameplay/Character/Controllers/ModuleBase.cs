@@ -15,7 +15,6 @@ namespace Gameplay.Character.Module
 
         #region PROPERTIES
 
-        public virtual bool WaitingForCharacterInGame => false;
         public CharacterBase Character => character;
         public bool IsInitialized { get; set; }
 
@@ -29,8 +28,7 @@ namespace Gameplay.Character.Module
         /// <param name="character"></param>
         public virtual void Initialize(CharacterBase character)
         {
-            if (WaitingForCharacterInGame == false)
-                this.character = character;
+            this.character = character;
         }
 
         /// <summary>
@@ -38,8 +36,7 @@ namespace Gameplay.Character.Module
         /// </summary>
         public virtual void LateInitialize()
         {
-            if (WaitingForCharacterInGame)
-                IsInitialized = true;
+            IsInitialized = true;
         }
 
         public virtual void CleanUp()

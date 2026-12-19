@@ -28,7 +28,7 @@ namespace Gameplay.Character.Body
         #region PROPERTIES
 
         public CapsuleCollider CapsuleCollider => capsuleCollider;
-        public Animator Aniamtor => animator;
+        public Animator Animator => animator;
         public Transform RootBone => rootBone;
         public SerializableDictionary<int, BodyBone> BodyBones => bodyBones;
         public SerializableDictionary<ItemVisualizationSocketType, BodySocket> BodySockets => bodySockets;

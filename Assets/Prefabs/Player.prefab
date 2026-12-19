@@ -75,6 +75,9 @@ GameObject:
   - component: {fileID: 6206051348556301890}
   - component: {fileID: 896474244520342913}
   - component: {fileID: 723261275281909529}
+  - component: {fileID: 4748822497411760545}
+  - component: {fileID: 4340509290870876647}
+  - component: {fileID: 188150980104321578}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -101,7 +104,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &157865207219326795
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -115,6 +118,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -184,38 +188,70 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterDataId: 0
   isInitialzied: 0
-  rb: {fileID: 6206051348556301890}
-  capsuleCollider: {fileID: 896474244520342913}
+  characterInGame: {fileID: 0}
   cameraFollowTarget: {fileID: 8034895263250846690}
+  equipmentController: {fileID: 4748822497411760545}
+  movementController: {fileID: 4340509290870876647}
+  controllers: []
+  playerMovementController: {fileID: 188150980104321578}
+--- !u!114 &4748822497411760545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4751481180049056021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95e3a370c5f64944aae411f36a5a34a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  character: {fileID: 0}
+  bodyModule:
+    character: {fileID: 0}
+    bodyType: 0
+    itemsInUse:
+      list: []
   equipmentModule:
     character: {fileID: 0}
-    bodyContainer: {fileID: 0}
-    bodyController:
-      character: {fileID: 0}
-      bodyType: 0
-      itemsInUse:
-        list: []
-    equipmentController:
-      character: {fileID: 0}
-      itemsInUse: []
-    inventoryController:
-      character: {fileID: 0}
-      items: []
-    visualizationController:
-      character: {fileID: 0}
-  controllersModule:
+    itemsInUse: []
+  inventoryModule:
     character: {fileID: 0}
-    movementController:
-      character: {fileID: 0}
-      walkSpeed: 4
-      runSpeed: 7
-      jumpPower: 10
-      gravity: 5
-      rotationSpeed: 25
-    animatorStateController:
-      character: {fileID: 0}
-      animator: {fileID: 0}
-      animationBlendingSpeed: 5
-    cameraController:
-      character: {fileID: 0}
-      lookTransform: {fileID: 0}
+    items: []
+  visualizationModule:
+    character: {fileID: 0}
+--- !u!114 &4340509290870876647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4751481180049056021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1439974967919c046a36047c72d11f2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  character: {fileID: 0}
+  animatorStateModule:
+    character: {fileID: 0}
+    animationBlendingSpeed: 5
+--- !u!114 &188150980104321578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4751481180049056021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2975a00d5149a0f41b22f03ffb00fca7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  character: {fileID: 0}
+  animatorStateModule:
+    character: {fileID: 0}
+    animationBlendingSpeed: 5
+  cameraModule:
+    character: {fileID: 0}
+    lookTransform: {fileID: 0}

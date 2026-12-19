@@ -30,7 +30,6 @@ namespace Gameplay.Character.Movement
 
         #region PROPERTIES
 
-        public override bool WaitingForCharacterInGame => true;
         public bool IsMoving => direction != Vector2.zero;
         protected Transform CharacterTransform => Character.CharacterInGame.transform;
         protected bool IsGrounded => Physics.Raycast(Character.CharacterInGame.transform.position + CapsuleCollider.center, Vector3.down, (CapsuleCollider.height * 0.5f + 0.2f));
@@ -44,7 +43,8 @@ namespace Gameplay.Character.Movement
         public override void LateInitialize()
         {
             base.LateInitialize();
-            baseDrag = Rb.drag;
+            if (Rb != null)
+                baseDrag = Rb.drag;
         }
 
         public override void OnUpdate()
@@ -57,6 +57,9 @@ namespace Gameplay.Character.Movement
 
         protected virtual void MoveCharacter()
         {
+            if (Rb == null)
+                return;
+
             if (IsMoving)
             {
                 moveDirection = CharacterTransform.right * direction.x + CharacterTransform.forward * direction.y;
@@ -87,12 +90,18 @@ namespace Gameplay.Character.Movement
 
         protected virtual void RotateCharacter(Quaternion rotation)
         {
+            if (Rb == null)
+                return;
+
             Rb.MoveRotation(Rb.rotation * rotation);
         }
 
         protected virtual void Jump()
         {
             if (!IsGrounded)
+                return;
+
+            if (Rb == null)
                 return;
 
             Rb.AddForce(CharacterTransform.up * jumpPower, ForceMode.Impulse);
